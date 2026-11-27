@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const DADOS = path.resolve(ROOT, '..', 'dados');
+export const DADOS = process.env.ARTICO_DADOS || path.resolve(ROOT, '..', 'dados');
 export const ARQ_VIAGEM = path.join(DADOS, 'viagem.json');
 export const ARQ_SENHA = path.join(DADOS, '.senha');
 export const ARQ_HASH = path.join(DADOS, '.token-hash');

@@ -4,6 +4,7 @@
 // pede para o script gerar uma.
 import { writeFile, access, mkdir, chmod } from 'node:fs/promises';
 import { randomInt } from 'node:crypto';
+import readline from 'node:readline';
 import { CONFIG } from '../app/config.js';
 import * as C from '../app/js/crypto.js';
 import { DADOS, ARQ_SENHA, ARQ_HASH } from './lib.mjs';
@@ -23,37 +24,29 @@ sapato sela selo serra sino sofa sol sopa suco tabua taca tambor tapete teia tel
 torre touca trem trigo trilha tucano tulipa uva vaca vale vassoura vela vento verde vidro viola vulcao xale zebra`.split(/\s+/).filter(Boolean);
 const LISTA = [...new Set(PALAVRAS)];
 
+// Uma fila de linhas: funciona digitando no terminal ou recebendo texto por pipe.
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: Boolean(process.stdin.isTTY) });
+let mudo = false;
+const escreverOriginal = rl._writeToOutput.bind(rl);
+rl._writeToOutput = (texto) => { if (!mudo) escreverOriginal(texto); };
+const linhas = [];
+const esperando = [];
+rl.on('line', (l) => { const w = esperando.shift(); if (w) w(l); else linhas.push(l); });
+rl.on('close', () => { for (const w of esperando.splice(0)) w(''); });
+
 function perguntar(texto, oculto) {
+  process.stdout.write(texto);
+  mudo = Boolean(oculto && process.stdin.isTTY);
   return new Promise((resolve) => {
-    process.stdout.write(texto);
-    const stdin = process.stdin;
-    if (!oculto || !stdin.isTTY) {
-      stdin.resume();
-      stdin.setEncoding('utf8');
-      stdin.once('data', (d) => { stdin.pause(); resolve(String(d).replace(/\r?\n$/, '')); });
-      return;
-    }
-    let buf = '';
-    stdin.setRawMode(true);
-    stdin.resume();
-    stdin.setEncoding('utf8');
-    const onData = (ch) => {
-      for (const c of ch) {
-        if (c === '\r' || c === '\n' || c === '\u0004') {
-          stdin.setRawMode(false);
-          stdin.pause();
-          stdin.removeListener('data', onData);
-          process.stdout.write('\n');
-          resolve(buf);
-          return;
-        }
-        if (c === '\u0003') { stdin.setRawMode(false); process.stdout.write('\n'); process.exit(130); }
-        if (c === '\u007f' || c === '\b') buf = buf.slice(0, -1); else buf += c;
-      }
+    const pronto = (l) => {
+      if (mudo) { mudo = false; process.stdout.write('\n'); }
+      resolve(l);
     };
-    stdin.on('data', onData);
+    if (linhas.length) pronto(linhas.shift()); else esperando.push(pronto);
   });
 }
+
+function sair(codigo) { rl.close(); process.exit(codigo); }
 
 const trocar = process.argv.includes('--trocar');
 let existe = true;
@@ -61,7 +54,7 @@ try { await access(ARQ_SENHA); } catch { existe = false; }
 if (existe && !trocar) {
   console.log('Já existe uma senha definida. Os celulares instalados dependem dela.');
   console.log('Para trocar mesmo assim (todos terão de digitar a nova): node tools/definir-senha.mjs --trocar');
-  process.exit(1);
+  sair(1);
 }
 
 console.log('Senha do app Ártico 2026');
@@ -76,9 +69,9 @@ if (!senha.trim()) {
   await perguntar('Aperte Enter depois de anotar. ', false);
 } else {
   const norm = C.normalizePass(senha);
-  if (norm.length < 12) { console.log('Curta demais: use pelo menos 12 caracteres (o ideal são 4 ou 5 palavras).'); process.exit(1); }
+  if (norm.length < 12) { console.log('Curta demais: use pelo menos 12 caracteres (o ideal são 4 ou 5 palavras).'); sair(1); }
   const de_novo = await perguntar('Digite de novo para conferir: ', true);
-  if (C.normalizePass(de_novo) !== norm) { console.log('As duas digitações não batem. Nada foi salvo.'); process.exit(1); }
+  if (C.normalizePass(de_novo) !== norm) { console.log('As duas digitações não batem. Nada foi salvo.'); sair(1); }
   if (norm.split(' ').length < 4) console.log('Aviso: senhas com menos de 4 palavras são mais fáceis de adivinhar.');
 }
 
@@ -90,3 +83,4 @@ const { authToken } = await C.deriveKeys(norm, CONFIG.kdf.salt, CONFIG.kdf.itera
 await writeFile(ARQ_HASH, (await C.tokenHashHex(authToken)) + '\n', { mode: 0o600 });
 console.log('Pronto. A senha está salva em dados/.senha (só o seu usuário lê).');
 console.log('Agora é só avisar o Claude: "senha definida".');
+rl.close();
