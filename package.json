@@ -1,0 +1,10 @@
+{
+  "name": "artico-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs app 4173"
+  }
+}

@@ -1,0 +1,83 @@
+/* Fontes locais (SIL OFL 1.1; ver ../fonts/OFL-*.txt) e tokens de cor. */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+/* Conceito: noite polar. Barra escura no topo, diário de bordo claro (ou escuro) por baixo. */
+:root {
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --ink: #13212b;
+  --muted: #506270;
+  --line: #d3dde4;
+  --fjord: #1b5a77;
+  --fjord-soft: #e0edf3;
+  --lamp: #a84a19;
+  --lamp-soft: #fbeadf;
+  --ok: #25715a;
+  --ok-soft: #dff0e8;
+  --danger: #a3271f;
+  --danger-soft: #fbe4e1;
+  --hero-bg: #10283a;
+  --hero-fg: #e9f1f6;
+  --hero-mut: #a6bfce;
+  --hero-line: #2b4a5f;
+  --aurora: #58d6a4;
+  --on-accent: #ffffff;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 12px;
+  --radius-s: 8px;
+  --tab-h: 58px;
+  --gutter: 16px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1721;
+    --surface: #12212d;
+    --ink: #e5edf2;
+    --muted: #9bafbd;
+    --line: #25384a;
+    --fjord: #86c6e2;
+    --fjord-soft: #163245;
+    --lamp: #f1a577;
+    --lamp-soft: #38231a;
+    --ok: #78d3a6;
+    --ok-soft: #14312a;
+    --danger: #ff9f94;
+    --danger-soft: #3b1d1a;
+    --hero-bg: #0a1b28;
+    --hero-line: #22394b;
+    --on-accent: #0b1721;
+    color-scheme: dark;
+  }
+}

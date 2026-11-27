@@ -1,0 +1,922 @@
+{
+  "docs": {
+    "meta/trip": {
+      "title": "Viagem de exemplo",
+      "subtitle": "Dados inventados para testar o app. Nada aqui é real.",
+      "travelers": [
+        {
+          "id": "lucas",
+          "name": "Lucas"
+        },
+        {
+          "id": "amanda",
+          "name": "Amanda"
+        }
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-16",
+      "homeTz": "America/Sao_Paulo",
+      "stops": [
+        {
+          "id": "vila",
+          "name": "Vila Exemplo",
+          "country": "Noruega",
+          "tz": "Europe/Oslo",
+          "lat": 69,
+          "lng": 18,
+          "from": "2026-12-13",
+          "to": "2026-12-15"
+        },
+        {
+          "id": "porto",
+          "name": "Porto Fictício",
+          "country": "Finlândia",
+          "tz": "Europe/Helsinki",
+          "lat": 68,
+          "lng": 24,
+          "from": "2026-12-15",
+          "to": "2026-12-16"
+        }
+      ],
+      "budget": {
+        "ceilingBRL": 20000,
+        "estimateBRL": 14000,
+        "categories": [
+          {
+            "id": "voos",
+            "label": "Voos",
+            "estimateBRL": 5000
+          },
+          {
+            "id": "hospedagem",
+            "label": "Hospedagem",
+            "estimateBRL": 4000
+          },
+          {
+            "id": "passeios",
+            "label": "Passeios",
+            "estimateBRL": 2500
+          },
+          {
+            "id": "comida",
+            "label": "Comida",
+            "estimateBRL": 1500
+          },
+          {
+            "id": "transporte",
+            "label": "Transporte",
+            "estimateBRL": 1000
+          }
+        ]
+      },
+      "rates": {
+        "EUR": 6.2,
+        "NOK": 0.55
+      },
+      "wishes": [
+        {
+          "id": "aurora",
+          "label": "Ver a aurora"
+        },
+        {
+          "id": "baleia",
+          "label": "Ver uma baleia"
+        },
+        {
+          "id": "treno",
+          "label": "Andar de trenó"
+        },
+        {
+          "id": "sauna",
+          "label": "Sauna e neve"
+        },
+        {
+          "id": "chocolate",
+          "label": "Chocolate quente na neve"
+        },
+        {
+          "id": "foto",
+          "label": "Foto dos dois no frio"
+        }
+      ],
+      "updated": "2026-11-27"
+    },
+    "day/2026-12-13": {
+      "date": "2026-12-13",
+      "stopId": "vila",
+      "title": "Chegada a Vila Exemplo",
+      "where": "Vila Exemplo, Noruega",
+      "highlight": "Primeira noite no frio: jantar cedo e céu, se abrir.",
+      "photos": [
+        {
+          "file": "tromso-noite.jpg",
+          "alt": "Cidade à noite vista de cima, com luzes amarelas, um fiorde e uma ponte iluminada",
+          "credit": "Smitra0",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Troms%C3%B8_from_Fjellheisen_in_Winter.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "items": [
+        {
+          "id": "voo-ida",
+          "start": {
+            "local": "2026-12-13T09:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T08:00:00Z"
+          },
+          "end": {
+            "local": "2026-12-13T11:05",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T10:05:00Z"
+          },
+          "title": "Voo Exemplo Air EX123",
+          "note": "Chegada ao Aeroporto Exemplo.",
+          "tag": "fixo",
+          "resId": "voo-exemplo",
+          "placeId": "aeroporto-exemplo"
+        },
+        {
+          "id": "transfer",
+          "start": {
+            "local": "2026-12-13T11:40",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T10:40:00Z"
+          },
+          "title": "Ônibus do aeroporto ao centro",
+          "note": "Passagem comprada na hora.",
+          "tag": "reservar",
+          "resId": "onibus-exemplo"
+        },
+        {
+          "id": "almoco",
+          "start": {
+            "local": "2026-12-13T13:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T12:00:00Z"
+          },
+          "title": "Almoço no centro"
+        },
+        {
+          "id": "checkin",
+          "start": {
+            "local": "2026-12-13T15:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T14:00:00Z"
+          },
+          "title": "Check-in no Hotel Exemplo",
+          "tag": "reservado",
+          "resId": "hotel-exemplo",
+          "placeId": "hotel-exemplo"
+        },
+        {
+          "id": "jantar",
+          "start": {
+            "local": "2026-12-13T19:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-13T18:00:00Z"
+          },
+          "title": "Jantar perto do hotel",
+          "note": "Sem reserva."
+        },
+        {
+          "id": "dica",
+          "title": "Amanhã o encontro é cedo: deixar a roupa de frio separada."
+        }
+      ]
+    },
+    "day/2026-12-14": {
+      "date": "2026-12-14",
+      "stopId": "vila",
+      "title": "Baleias de manhã, aurora à noite",
+      "where": "Vila Exemplo, Noruega",
+      "highlight": "O dia mais cheio: mar pela manhã e céu à noite.",
+      "photos": [
+        {
+          "file": "orcas-lofoten.jpg",
+          "alt": "Duas orcas na superfície do mar",
+          "credit": "Rene",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Orca_lofoten_male_female.jpg",
+          "license": "domínio público"
+        },
+        {
+          "file": "aurora-tromso.jpg",
+          "alt": "Aurora verde sobre montanhas cobertas de neve, com céu estrelado",
+          "credit": "Adithya Ananth",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Green_Northern_Lights_Troms%C3%B8_(Unsplash).jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "items": [
+        {
+          "id": "cafe",
+          "start": {
+            "local": "2026-12-14T07:30",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T06:30:00Z"
+          },
+          "title": "Café da manhã no hotel"
+        },
+        {
+          "id": "baleias",
+          "start": {
+            "local": "2026-12-14T09:30",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T08:30:00Z"
+          },
+          "end": {
+            "local": "2026-12-14T12:30",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T11:30:00Z"
+          },
+          "title": "Passeio de barco para ver baleias",
+          "note": "Encontro no Cais Exemplo 15 minutos antes.",
+          "tag": "fixo",
+          "resId": "baleias-exemplo",
+          "placeId": "cais-exemplo"
+        },
+        {
+          "id": "almoco",
+          "start": {
+            "local": "2026-12-14T13:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T12:00:00Z"
+          },
+          "title": "Almoço quente no centro"
+        },
+        {
+          "id": "descanso",
+          "start": {
+            "local": "2026-12-14T15:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T14:00:00Z"
+          },
+          "title": "Descanso no hotel",
+          "placeId": "hotel-exemplo"
+        },
+        {
+          "id": "aurora",
+          "start": {
+            "local": "2026-12-14T19:30",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T18:30:00Z"
+          },
+          "end": {
+            "local": "2026-12-14T23:30",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-14T22:30:00Z"
+          },
+          "title": "Caça à aurora de van",
+          "note": "Depende das nuvens; decidir à tarde.",
+          "tag": "reservar",
+          "resId": "aurora-exemplo"
+        }
+      ]
+    },
+    "day/2026-12-15": {
+      "date": "2026-12-15",
+      "stopId": "porto",
+      "title": "Travessia para Porto Fictício",
+      "where": "De Vila Exemplo a Porto Fictício",
+      "highlight": "Muda o fuso: uma hora a mais ao cruzar a fronteira.",
+      "photos": [
+        {
+          "file": "huskies-tromso.jpg",
+          "alt": "Fila de trenós puxados por huskies num platô nevado sob céu azul",
+          "credit": "Osopolar, via Wikivoyage",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:PerritosLIGHT.jpg",
+          "license": "domínio público"
+        }
+      ],
+      "items": [
+        {
+          "id": "checkout",
+          "start": {
+            "local": "2026-12-15T07:15",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-15T06:15:00Z"
+          },
+          "title": "Check-out do Hotel Exemplo",
+          "tag": "reservado",
+          "resId": "hotel-exemplo",
+          "placeId": "hotel-exemplo"
+        },
+        {
+          "id": "onibus",
+          "start": {
+            "local": "2026-12-15T08:00",
+            "tz": "Europe/Oslo",
+            "utc": "2026-12-15T07:00:00Z"
+          },
+          "end": {
+            "local": "2026-12-15T14:30",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-15T12:30:00Z"
+          },
+          "title": "Ônibus até Porto Fictício",
+          "note": "Chegada já no horário finlandês.",
+          "tag": "confirmar"
+        },
+        {
+          "id": "cabana",
+          "start": {
+            "local": "2026-12-15T15:30",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-15T13:30:00Z"
+          },
+          "title": "Chegada à Cabana Modelo",
+          "note": "Código da porta na reserva.",
+          "tag": "reservado",
+          "placeId": "cabana-modelo"
+        },
+        {
+          "id": "sauna",
+          "start": {
+            "local": "2026-12-15T18:00",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-15T16:00:00Z"
+          },
+          "title": "Sauna e jantar na cabana"
+        }
+      ]
+    },
+    "day/2026-12-16": {
+      "date": "2026-12-16",
+      "stopId": "porto",
+      "title": "Renas e volta para casa",
+      "where": "Porto Fictício, Finlândia",
+      "photos": [
+        {
+          "file": "renas-lapland.jpg",
+          "alt": "Duas pessoas num trenó puxado por uma rena numa estrada coberta de neve",
+          "credit": "Yair Haklai",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Reindeer_Sleigh_Ride-Lapland.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "levi-topo.jpg",
+          "alt": "Planalto nevado com árvores cobertas de neve e céu alaranjado de fim de tarde",
+          "credit": "Mountainstumble",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:View_from_top_of_levi_fell-Lapland.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "items": [
+        {
+          "id": "renas",
+          "start": {
+            "local": "2026-12-16T10:00",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-16T08:00:00Z"
+          },
+          "end": {
+            "local": "2026-12-16T11:30",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-16T09:30:00Z"
+          },
+          "title": "Passeio de trenó de renas",
+          "note": "Sem reserva; pagar no local.",
+          "tag": "confirmar"
+        },
+        {
+          "id": "almoco",
+          "start": {
+            "local": "2026-12-16T12:30",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-16T10:30:00Z"
+          },
+          "title": "Almoço na vila"
+        },
+        {
+          "id": "aeroporto",
+          "start": {
+            "local": "2026-12-16T15:00",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-16T13:00:00Z"
+          },
+          "title": "Táxi ao aeroporto"
+        },
+        {
+          "id": "voo-volta",
+          "start": {
+            "local": "2026-12-16T17:10",
+            "tz": "Europe/Helsinki",
+            "utc": "2026-12-16T15:10:00Z"
+          },
+          "title": "Voo de volta",
+          "note": "Ainda sem reserva neste exemplo.",
+          "tag": "reservar"
+        }
+      ]
+    },
+    "res/voo-exemplo": {
+      "kind": "voo",
+      "title": "Voo EX123 para Vila Exemplo",
+      "provider": "Exemplo Air",
+      "start": {
+        "local": "2026-12-13T09:00",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-13T08:00:00Z"
+      },
+      "end": {
+        "local": "2026-12-13T11:05",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-13T10:05:00Z"
+      },
+      "placeId": "aeroporto-exemplo",
+      "travelers": [
+        "lucas",
+        "amanda"
+      ],
+      "codes": [
+        {
+          "label": "Localizador",
+          "value": "ABC123",
+          "secret": false
+        },
+        {
+          "label": "Bilhete",
+          "value": "000-1234567890",
+          "secret": true
+        }
+      ],
+      "price": {
+        "amount": 2400,
+        "currency": "BRL",
+        "paid": true,
+        "note": "Dois adultos, uma mala despachada cada."
+      },
+      "cancel": "Sem reembolso; remarcação com taxa.",
+      "contact": {
+        "phone": "+47 000 00 000",
+        "url": "https://example.com/voo"
+      },
+      "notes": [
+        "Check-in online abre 24 h antes.",
+        "Documento: passaporte."
+      ],
+      "verification": {
+        "status": "doc",
+        "source": "bilhete de exemplo",
+        "checkedOn": "2026-11-20"
+      },
+      "order": 1
+    },
+    "res/hotel-exemplo": {
+      "kind": "hospedagem",
+      "title": "Hotel Exemplo",
+      "provider": "Reserva direta",
+      "start": {
+        "local": "2026-12-13T15:00",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-13T14:00:00Z"
+      },
+      "end": {
+        "local": "2026-12-15T11:00",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-15T10:00:00Z"
+      },
+      "placeId": "hotel-exemplo",
+      "travelers": [
+        "lucas",
+        "amanda"
+      ],
+      "codes": [
+        {
+          "label": "Confirmação",
+          "value": "HTL-0001",
+          "secret": false
+        },
+        {
+          "label": "PIN da reserva",
+          "value": "4321",
+          "secret": true
+        }
+      ],
+      "price": {
+        "amount": 3900,
+        "currency": "NOK",
+        "paid": false,
+        "note": "Pagamento no check-in."
+      },
+      "cancel": "Grátis até 10/12/2026.",
+      "contact": {
+        "phone": "+47 000 00 001",
+        "email": "recepcao@example.com",
+        "url": "https://example.com/hotel"
+      },
+      "access": "Recepção 24 horas.\nCafé da manhã das 07:00 às 10:00.",
+      "counter": {
+        "headline": "Reservation HTL-0001",
+        "lines": [
+          "Lucas Exemplo + Amanda Exemplo",
+          "13 Dec to 15 Dec, 2 nights",
+          "Double room, breakfast included"
+        ]
+      },
+      "notes": [
+        "Quarto com vista para o fiorde, se houver."
+      ],
+      "verification": {
+        "status": "told",
+        "source": "vocês informaram em 20/11",
+        "checkedOn": "2026-11-20"
+      },
+      "order": 2
+    },
+    "res/baleias-exemplo": {
+      "kind": "passeio",
+      "title": "Barco para ver baleias",
+      "provider": "Baleias Exemplo AS",
+      "start": {
+        "local": "2026-12-14T09:30",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-14T08:30:00Z"
+      },
+      "end": {
+        "local": "2026-12-14T12:30",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-14T11:30:00Z"
+      },
+      "placeId": "cais-exemplo",
+      "travelers": [
+        "lucas",
+        "amanda"
+      ],
+      "codes": [
+        {
+          "label": "Reserva",
+          "value": "WHL-778",
+          "secret": false
+        }
+      ],
+      "price": {
+        "amount": 2200,
+        "currency": "NOK",
+        "paid": true,
+        "note": "Por pessoa."
+      },
+      "cancel": "Reembolso integral se o mar fechar.",
+      "contact": {
+        "phone": "+47 000 00 002",
+        "email": "ola@example.com"
+      },
+      "access": "Encontro no Cais Exemplo, portão 3, às 09:15.",
+      "verification": {
+        "status": "doc",
+        "source": "voucher de exemplo",
+        "checkedOn": "2026-11-22"
+      },
+      "order": 3
+    },
+    "res/aurora-exemplo": {
+      "kind": "passeio",
+      "title": "Caça à aurora de van",
+      "provider": "Aurora Exemplo",
+      "start": {
+        "local": "2026-12-14T19:30",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-14T18:30:00Z"
+      },
+      "end": {
+        "local": "2026-12-14T23:30",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-14T22:30:00Z"
+      },
+      "travelers": [
+        "lucas",
+        "amanda"
+      ],
+      "codes": [],
+      "price": {
+        "amount": 1500,
+        "currency": "NOK",
+        "paid": false
+      },
+      "contact": {
+        "url": "https://example.com/aurora"
+      },
+      "notes": [
+        "Reservar só se a previsão de nuvens ajudar."
+      ],
+      "verification": {
+        "status": "pending",
+        "source": "site de exemplo",
+        "checkedOn": "2026-11-27"
+      },
+      "order": 4
+    },
+    "res/onibus-exemplo": {
+      "kind": "transporte",
+      "title": "Ônibus do aeroporto ao centro",
+      "provider": "Ônibus Exemplo",
+      "start": {
+        "local": "2026-12-13T11:40",
+        "tz": "Europe/Oslo",
+        "utc": "2026-12-13T10:40:00Z"
+      },
+      "travelers": [
+        "lucas",
+        "amanda"
+      ],
+      "codes": [],
+      "price": {
+        "amount": 12.5,
+        "currency": "EUR",
+        "paid": false,
+        "note": "Por pessoa, pago a bordo."
+      },
+      "verification": {
+        "status": "pending",
+        "source": "tabela de exemplo",
+        "checkedOn": "2026-11-27"
+      },
+      "order": 5
+    },
+    "place/aeroporto-exemplo": {
+      "name": "Aeroporto Exemplo",
+      "address": "Rodovia Fictícia, km 1, Vila Exemplo",
+      "lat": 69.05,
+      "lng": 18.05,
+      "tz": "Europe/Oslo"
+    },
+    "place/hotel-exemplo": {
+      "name": "Hotel Exemplo",
+      "address": "Rua Fictícia, 10, Vila Exemplo",
+      "lat": 69,
+      "lng": 18,
+      "tz": "Europe/Oslo",
+      "phone": "+47 000 00 001",
+      "mapsQuery": "Hotel Exemplo, Vila Exemplo"
+    },
+    "place/cais-exemplo": {
+      "name": "Cais Exemplo",
+      "address": "Portão 3, Vila Exemplo",
+      "lat": 69.01,
+      "lng": 18.02,
+      "tz": "Europe/Oslo"
+    },
+    "place/cabana-modelo": {
+      "name": "Cabana Modelo",
+      "address": "Estrada Inventada, 4, Porto Fictício",
+      "tz": "Europe/Helsinki",
+      "phone": "+358 00 000 0000"
+    },
+    "item/pendencias~passaporte": {
+      "list": "pendencias",
+      "text": "Conferir a validade dos passaportes",
+      "deadline": "2026-11-20",
+      "note": "Precisa valer até depois da volta.",
+      "order": 1,
+      "src": "mac"
+    },
+    "item/pendencias~seguro": {
+      "list": "pendencias",
+      "text": "Contratar o seguro viagem",
+      "deadline": "2026-11-25",
+      "url": "https://example.com/seguro",
+      "price": "R$ 480",
+      "order": 2,
+      "src": "mac"
+    },
+    "item/pendencias~aurora": {
+      "list": "pendencias",
+      "text": "Reservar a caça à aurora",
+      "deadline": "2026-11-29",
+      "url": "https://example.com/aurora",
+      "price": "NOK 1.500 por pessoa",
+      "order": 3,
+      "src": "mac"
+    },
+    "item/pendencias~chip": {
+      "list": "pendencias",
+      "text": "Comprar chip de dados",
+      "deadline": "2026-12-05",
+      "price": "R$ 120",
+      "order": 4,
+      "src": "mac"
+    },
+    "item/pendencias~cambio": {
+      "list": "pendencias",
+      "text": "Levar alguns euros em espécie",
+      "deadline": "2026-12-10",
+      "order": 5,
+      "src": "mac"
+    },
+    "item/pendencias~aviso": {
+      "list": "pendencias",
+      "text": "Avisar o banco sobre a viagem",
+      "order": 6,
+      "src": "mac"
+    },
+    "item/mala~passaportes": {
+      "list": "mala",
+      "text": "Passaportes",
+      "order": 1,
+      "src": "mac"
+    },
+    "item/mala~segunda-pele": {
+      "list": "mala",
+      "text": "Segunda pele térmica",
+      "order": 2,
+      "src": "mac"
+    },
+    "item/mala~luvas": {
+      "list": "mala",
+      "text": "Luvas",
+      "order": 3,
+      "src": "mac"
+    },
+    "item/mala~gorro": {
+      "list": "mala",
+      "text": "Gorro",
+      "order": 4,
+      "src": "mac"
+    },
+    "item/mala~botas": {
+      "list": "mala",
+      "text": "Botas impermeáveis",
+      "order": 5,
+      "src": "mac"
+    },
+    "item/mala~carregador": {
+      "list": "mala",
+      "text": "Carregador e adaptador de tomada",
+      "order": 6,
+      "src": "mac"
+    },
+    "item/mala~bateria": {
+      "list": "mala",
+      "text": "Bateria externa",
+      "order": 7,
+      "src": "mac"
+    },
+    "item/mala~hidratante": {
+      "list": "mala",
+      "text": "Hidratante labial",
+      "order": 8,
+      "src": "app"
+    },
+    "tick/pendencias~passaporte": {
+      "done": true,
+      "by": "amanda",
+      "at": "2026-11-18T22:10:00.000Z"
+    },
+    "tick/mala~passaportes~lucas": {
+      "done": true,
+      "by": "lucas",
+      "at": "2026-11-26T21:00:00.000Z"
+    },
+    "tick/mala~passaportes~amanda": {
+      "done": true,
+      "by": "amanda",
+      "at": "2026-11-26T21:05:00.000Z"
+    },
+    "tick/mala~luvas~amanda": {
+      "done": true,
+      "by": "amanda",
+      "at": "2026-11-26T21:06:00.000Z"
+    },
+    "tick/mala~gorro~lucas": {
+      "done": true,
+      "by": "lucas",
+      "at": "2026-11-27T12:00:00.000Z"
+    },
+    "tick/wish~chocolate": {
+      "done": true,
+      "by": "amanda",
+      "at": "2026-12-13T17:30:00.000Z",
+      "note": "No café do cais"
+    },
+    "exp/d3m0a1": {
+      "amountMinor": 48000,
+      "currency": "BRL",
+      "rateToBRL": 1,
+      "category": "outros",
+      "note": "Seguro viagem",
+      "paidBy": "lucas",
+      "date": "2026-11-20",
+      "at": "2026-11-20T15:00:00.000Z",
+      "by": "lucas"
+    },
+    "exp/d3m0a2": {
+      "amountMinor": 2500,
+      "currency": "EUR",
+      "rateToBRL": 6.25,
+      "category": "transporte",
+      "note": "Ônibus do aeroporto",
+      "paidBy": "amanda",
+      "date": "2026-12-13",
+      "stopId": "vila",
+      "at": "2026-12-13T10:50:00.000Z",
+      "by": "amanda"
+    },
+    "exp/d3m0a3": {
+      "amountMinor": 64000,
+      "currency": "NOK",
+      "rateToBRL": 0.56,
+      "category": "comida",
+      "note": "Jantar",
+      "paidBy": "lucas",
+      "date": "2026-12-13",
+      "stopId": "vila",
+      "at": "2026-12-13T19:40:00.000Z",
+      "by": "lucas"
+    },
+    "exp/d3m0a4": {
+      "amountMinor": 440000,
+      "currency": "NOK",
+      "rateToBRL": 0.56,
+      "category": "passeios",
+      "note": "Barco das baleias",
+      "paidBy": "amanda",
+      "date": "2026-12-14",
+      "stopId": "vila",
+      "at": "2026-12-14T08:20:00.000Z",
+      "by": "amanda"
+    },
+    "exp/d3m0a5": {
+      "amountMinor": 18950,
+      "currency": "NOK",
+      "rateToBRL": 0.56,
+      "category": "comida",
+      "paidBy": "lucas",
+      "date": "2026-12-14",
+      "stopId": "vila",
+      "at": "2026-12-14T08:40:00.000Z",
+      "by": "lucas"
+    },
+    "set/rates": {
+      "EUR": 6.25,
+      "NOK": 0.56,
+      "at": "2026-11-26T12:00:00.000Z",
+      "by": "lucas"
+    },
+    "info/uteis": {
+      "sections": [
+        {
+          "title": "Emergência",
+          "entries": [
+            {
+              "label": "Emergência na Europa",
+              "value": "112",
+              "kind": "tel",
+              "note": "Vale nos dois países do exemplo."
+            },
+            {
+              "label": "Consulado de exemplo",
+              "value": "+47 000 00 003",
+              "kind": "tel",
+              "note": "Número inventado."
+            }
+          ]
+        },
+        {
+          "title": "Links",
+          "entries": [
+            {
+              "label": "Previsão do tempo",
+              "value": "https://example.com/tempo",
+              "kind": "url"
+            },
+            {
+              "label": "Horários de ônibus",
+              "value": "https://example.com/onibus",
+              "kind": "url",
+              "note": "Site de exemplo."
+            }
+          ]
+        },
+        {
+          "title": "Para ter à mão",
+          "entries": [
+            {
+              "label": "Apólice do seguro",
+              "value": "EX-0000-1111",
+              "kind": "text",
+              "note": "Número de exemplo."
+            },
+            {
+              "label": "Tomada",
+              "value": "Tipo F, 230 V. Levar adaptador.",
+              "kind": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "note/d3m0n1": {
+      "text": "Padaria boa na esquina do hotel, abre às 7.",
+      "at": "2026-12-13T18:00:00.000Z",
+      "by": "amanda"
+    },
+    "note/d3m0n2": {
+      "text": "Guardar os recibos de táxi.",
+      "at": "2026-12-13T12:00:00.000Z",
+      "by": "lucas"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dhbbvutzcqmcknkndjpg.supabase.co https://services.swpc.noaa.gov https://api.open-meteo.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10283a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1b28" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ártico">
+<title>Ártico 2026</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
+<script type="module" src="./js/sw-register.js"></script>
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<header id="topbar" class="topbar" hidden>
+  <a id="back" class="back" href="#/hoje" aria-label="Voltar" hidden></a>
+  <h1 id="title" tabindex="-1">Ártico 2026</h1>
+  <a id="status" class="status" href="#/mais/diagnostico" hidden></a>
+</header>
+<main id="view" class="view bare">
+  <p class="boot">Carregando…</p>
+  <noscript><p class="boot">Este app precisa de JavaScript ativado.</p></noscript>
+</main>
+<div id="update-bar" class="update-bar low" role="status" hidden>
+  <span>Atualização disponível</span>
+  <button type="button" id="update-btn" class="btn small">Atualizar</button>
+</div>
+<nav id="tabbar" class="tabbar" aria-label="Seções do app" hidden></nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

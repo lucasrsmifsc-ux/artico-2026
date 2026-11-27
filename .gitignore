@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+# Dados da viagem e segredos nunca entram aqui (ficam em ../dados)
+dados/
+*.senha
+.senha
+.token-hash
+viagem.json
+comprovantes/
