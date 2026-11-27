@@ -5,7 +5,7 @@ import * as time from '../time.js';
 
 const KP_URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json';
 const WX_URL = 'https://api.open-meteo.com/v1/forecast';
-const CACHE_KEY = 'aurora';
+const CACHE_KEY = 'artico.aurora';
 const FRESH_MS = 10 * 60 * 1000;
 const TIMEOUT_MS = 12000;
 const HOUR = 3600000;

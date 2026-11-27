@@ -1,6 +1,6 @@
 // Service worker da casca. tools/build.mjs troca a versão e a lista de arquivos e grava docs/sw.js.
 // Cache único por versão: instala tudo de uma vez (ou nada), serve do cache e só troca quando a pessoa pede.
-const VERSION = "b8e87cd7f547";
+const VERSION = "a5daca6538d4";
 const FILES = [
   "./config.js",
   "./css/base.css",
@@ -70,8 +70,23 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Outro site na mesma origem (ou o próprio sistema) pode apagar este cache.
+// Com internet, a página pede 'HEAL' e o que estiver faltando é baixado de novo.
+async function heal() {
+  const cache = await caches.open(CACHE);
+  const have = new Set((await cache.keys()).map((r) => r.url));
+  const missing = FILES.filter((f) => !have.has(new URL(f, self.location.href).href));
+  await Promise.all(missing.map(async (f) => {
+    try {
+      const res = await fetch(new Request(f, { cache: 'reload' }));
+      if (res.ok) await cache.put(f, res);
+    } catch { /* sem rede: tenta de novo na próxima abertura */ }
+  }));
+}
+
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data === 'HEAL') event.waitUntil(heal());
 });
 
 self.addEventListener('fetch', (event) => {

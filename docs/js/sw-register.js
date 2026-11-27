@@ -75,8 +75,18 @@ async function start() {
   watch(registration.installing);
   registration.addEventListener('updatefound', () => watch(registration.installing));
 
+  // Se o cache offline tiver sido apagado por fora, refaz o que falta enquanto há internet.
+  const heal = () => {
+    if (navigator.onLine === false) return;
+    const worker = registration && (registration.active || navigator.serviceWorker.controller);
+    if (worker) worker.postMessage('HEAL');
+  };
+  navigator.serviceWorker.ready.then(heal).catch(() => {});
+
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && registration) registration.update().catch(() => {});
+    if (document.hidden || !registration) return;
+    registration.update().catch(() => {});
+    heal();
   });
 }
 
