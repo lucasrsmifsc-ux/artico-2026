@@ -69,10 +69,10 @@ if (!senha.trim()) {
   await perguntar('Aperte Enter depois de anotar. ', false);
 } else {
   const norm = C.normalizePass(senha);
-  if (norm.length < 12) { console.log('Curta demais: use pelo menos 12 caracteres (o ideal são 4 ou 5 palavras).'); sair(1); }
+  if (norm.length < 5) { console.log('Curta demais: use pelo menos 5 caracteres.'); sair(1); }
   const de_novo = await perguntar('Digite de novo para conferir: ', true);
   if (C.normalizePass(de_novo) !== norm) { console.log('As duas digitações não batem. Nada foi salvo.'); sair(1); }
-  if (norm.split(' ').length < 4) console.log('Aviso: senhas com menos de 4 palavras são mais fáceis de adivinhar.');
+  if (norm.length < 12) console.log('Aviso: senha curta é mais fácil de adivinhar. Ela foi aceita mesmo assim.');
 }
 
 const norm = C.normalizePass(senha);
